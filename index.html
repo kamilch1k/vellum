@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Vellum — ink-physics arcade</title>
+    <meta name="description" content="Fling a gooey ink blob across paper and splatter through the targets." />
+    <style>
+      :root {
+        --paper: #f4efe6;
+        --ink: #1a1714;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { height: 100%; overflow: hidden; background: var(--paper); }
+      body { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--ink); touch-action: none; }
+      #game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+      .hud {
+        position: fixed; top: 16px; left: 18px; pointer-events: none;
+        font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+        line-height: 1.8; opacity: 0.85;
+      }
+      .hud b { font-size: 22px; }
+      .hint {
+        position: fixed; left: 0; right: 0; bottom: 26px; text-align: center;
+        pointer-events: none; font-size: 13px; letter-spacing: 0.1em;
+        text-transform: uppercase; opacity: 0.55; transition: opacity 0.4s;
+      }
+      .hint.gone { opacity: 0; }
+      .credit {
+        position: fixed; right: 16px; bottom: 14px; font-size: 11px;
+        letter-spacing: 0.08em; opacity: 0.4; text-decoration: none; color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div class="hud">
+      <div>score <b id="score">0</b></div>
+      <div>level <span id="level">1</span> · best <span id="best">0</span></div>
+    </div>
+    <div class="hint" id="hint">drag the ink blob &amp; release to fling</div>
+    <a class="credit" href="https://github.com/kamilch1k/vellum" target="_blank" rel="noopener">github.com/kamilch1k/vellum</a>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
